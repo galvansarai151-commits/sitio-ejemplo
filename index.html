@@ -1,0 +1,416 @@
+// Toggle del menú móvil
+document.getElementById('menuToggle').addEventListener('click', function() {
+    document.getElementById('sidebar').classList.toggle('hidden');
+});
+
+// Smooth scrolling para los enlaces del menú
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Remover clase active de todos los enlaces
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.classList.remove('active');
+        });
+        
+        // Agregar clase active al enlace clickeado
+        this.classList.add('active');
+        
+        // Scroll suave
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Función para mostrar ejemplo de JS
+function mostrarEjemploJS() {
+    const resultado = document.getElementById('resultado-js');
+    resultado.textContent = "¡Hola desde JavaScript!\n\n";
+    resultado.textContent += "Este es un ejemplo simple de ejecución.\n";
+    resultado.textContent += "JavaScript está funcionando correctamente.";
+    resultado.classList.add('highlight');
+    setTimeout(() => resultado.classList.remove('highlight'), 2000);
+}
+
+// Función para mostrar tipos de datos
+function mostrarTiposDatos() {
+    const resultado = document.getElementById('resultado-tipos');
+    
+    // Tipos primitivos
+    let cadena = "Hola";
+    let numero = 42;
+    let booleano = true;
+    let nulo = null;
+    let indefinido;
+    let simbolo = Symbol('id');
+    let bigInt = 123456789012345678901234567890n;
+    
+    // Tipo objeto
+    let objeto = {nombre: "Pedro", edad: 25};
+    let array = [1, 2, 3];
+    let funcion = function() { return "Hola"; };
+    
+    resultado.innerHTML = 
+        --- Tipos Primitivos ---\n +
+        Cadena: ${cadena} (Tipo: ${typeof cadena})\n +
+        Número: ${numero} (Tipo: ${typeof numero})\n +
+        Booleano: ${booleano} (Tipo: ${typeof booleano})\n +
+        Nulo: ${nulo} (Tipo: ${typeof nulo})\n +
+        Indefinido: ${indefinido} (Tipo: ${typeof indefinido})\n +
+        Símbolo: ${simbolo.toString()} (Tipo: ${typeof simbolo})\n +
+        BigInt: ${bigInt} (Tipo: ${typeof bigInt})\n\n +
+        --- Tipos de Objeto ---\n +
+        Objeto: ${JSON.stringify(objeto)} (Tipo: ${typeof objeto})\n +
+        Array: ${JSON.stringify(array)} (Tipo: ${typeof array})\n +
+        Función: ${funcion} (Tipo: ${typeof funcion});
+    
+    resultado.classList.add('highlight');
+    setTimeout(() => resultado.classList.remove('highlight'), 2000);
+}
+
+// Función para mostrar variables
+function mostrarVariables() {
+    const resultado = document.getElementById('resultado-variables');
+    
+    // Variables con let
+    let contador = 0;
+    contador = 10;
+    
+    // Constantes con const
+    const PI = 3.14159;
+
+    // Objetos constantes (contenido modificable)
+    const persona = { nombre: "Ana", edad: 28 };
+    persona.edad = 29; // Esto es válido
+
+    resultado.innerHTML = 
+        --- Variables (let) ---\n +
+        Valor inicial: 0\n +
+        Valor reasignado: ${contador}\n\n +
+        --- Constantes (const) ---\n +
+        PI: ${PI}\n\n +
+        --- Objeto const (contenido modificable) ---\n +
+        Nombre: ${persona.nombre}\n +
+        Edad: ${persona.edad};
+    
+    resultado.classList.add('highlight');
+    setTimeout(() => resultado.classList.remove('highlight'), 2000);
+}
+
+// Función para mostrar operadores
+function mostrarOperadores() {
+    const resultado = document.getElementById('resultado-operadores');
+    
+    let a = 10;
+    let b = 3;
+    let c = "10";
+    
+    // Operadores aritméticos
+    let suma = a + b;
+    let resta = a - b;
+    let producto = a * b;
+    let division = a / b;
+    let modulo = a % b;
+    let potencia = a ** b;
+    
+    // Operadores de comparación
+    let igualdad = a == c; // true (coerción)
+    let identidad = a === c; // false (sin coerción)
+    let desigualdad = a != b; // true
+    let noIdentidad = a !== c; // true
+    
+    // Operadores lógicos
+    let and = (a > 5) && (b < 5); // true
+    let or = (a > 15) || (b < 5); // true
+    let not = !(a < 5); // true
+    
+    // Operador ternario
+    let mayor = (a > b) ? a : b;
+    
+    resultado.innerHTML = 
+        --- Operadores Aritméticos ---\n +
+        ${a} + ${b} = ${suma}\n +
+        ${a} - ${b} = ${resta}\n +
+        ${a} * ${b} = ${producto}\n +
+        ${a} / ${b} = ${division.toFixed(2)}\n +
+        ${a} % ${b} = ${modulo}\n +
+        ${a} ** ${b} = ${potencia}\n\n +
+        
+        --- Operadores de Comparación ---\n +
+        ${a} == "${c}" → ${igualdad} (con coerción)\n +
+        ${a} === "${c}" → ${identidad} (sin coerción)\n +
+        ${a} != ${b} → ${desigualdad}\n +
+        ${a} !== "${c}" → ${noIdentidad}\n\n +
+        
+        --- Operadores Lógicos ---\n +
+        (${a} > 5) && (${b} < 5) → ${and}\n +
+        (${a} > 15) || (${b} < 5) → ${or}\n +
+        !(${a} < 5) → ${not}\n\n +
+        
+        --- Operador Ternario ---\n +
+        Mayor entre ${a} y ${b}: ${mayor};
+    
+    resultado.classList.add('highlight');
+    setTimeout(() => resultado.classList.remove('highlight'), 2000);
+}
+
+// Función para mostrar estructuras de control
+function mostrarEstructuras() {
+    const resultado = document.getElementById('resultado-estructuras');
+    
+    let contenido = "--- Estructuras Condicionales ---\n";
+    
+    // if/else
+    let edad = 18;
+    if (edad >= 18) {
+        contenido += Edad: ${edad} → Mayor de edad\n;
+    } else {
+        contenido += Edad: ${edad} → Menor de edad\n;
+    }
+    
+    // switch
+    let dia = 3;
+    let nombreDia;
+    switch (dia) {
+        case 1:
+            nombreDia = "Lunes";
+            break;
+        case 2:
+            nombreDia = "Martes";
+            break;
+        case 3:
+            nombreDia = "Miércoles";
+            break;
+        case 4:
+            nombreDia = "Jueves";
+            break;
+        case 5:
+            nombreDia = "Viernes";
+            break;
+        default:
+            nombreDia = "Fin de semana";
+    }
+    contenido += Día ${dia}: ${nombreDia}\n\n;
+    
+    contenido += "--- Estructuras de Repetición ---\n";
+    
+    // for
+    contenido += "Bucle for (0 a 4):\n";
+    for (let i = 0; i < 5; i++) {
+        contenido += `  Iteración ${i}\n`;
+    }
+    
+    // while
+    contenido += "\nBucle while (contador de 0 a 2):\n";
+    let contador = 0;
+    while (contador < 3) {
+        contenido += `  Contador: ${contador}\n`;
+        contador++;
+    }
+    
+    // do-while
+    contenido += "\nBucle do-while (una vez):\n";
+    let ejecuciones = 0;
+    do {
+        contenido += `  Ejecución: ${++ejecuciones}\n`;
+    } while (ejecuciones < 1);
+    
+    // for...in (para objetos)
+    contenido += "\nFor...in (propiedades de un objeto):\n";
+    const persona = {nombre: "Carlos", edad: 30};
+    for (let propiedad in persona) {
+        contenido += `  ${propiedad}: ${persona[propiedad]}\n`;
+    }
+    
+    // for...of (para arrays)
+    contenido += "\nFor...of (elementos de un array):\n";
+    const frutas = ["manzana", "banana", "naranja"];
+    for (let fruta of frutas) {
+        contenido += `  ${fruta}\n`;
+    }
+    
+    resultado.textContent = contenido;
+    resultado.classList.add('highlight');
+    setTimeout(() => resultado.classList.remove('highlight'), 2000);
+}
+
+// Función para mostrar funciones
+function mostrarFunciones() {
+    const resultado = document.getElementById('resultado-funciones');
+    
+    // Función declarada
+    function saludar(nombre) {
+        return ¡Hola, ${nombre}!;
+    }
+    
+    // Función expresada
+    const sumar = function(a, b) {
+        return a + b;
+    };
+    
+    // Función flecha
+    const multiplicar = (x, y) => x * y;
+    
+    // Función con parámetros por defecto
+    const saludarFormal = (nombre, titulo = "Sr./Sra.") => {
+        return Buenos días, ${titulo} ${nombre};
+    };
+    
+    // Función recursiva
+    const factorial = (n) => {
+        if (n <= 1) return 1;
+        return n * factorial(n - 1);
+    };
+    
+    resultado.innerHTML = 
+        --- Funciones en JavaScript ---\n\n +
+        Función declarada: ${saludar("María")}\n\n +
+        Función expresada: 5 + 3 = ${sumar(5, 3)}\n\n +
+        Función flecha: 4 * 7 = ${multiplicar(4, 7)}\n\n +
+        Parámetros por defecto: ${saludarFormal("Gómez")}\n\n +
+        Función recursiva: factorial(5) = ${factorial(5)};
+    
+    resultado.classList.add('highlight');
+    setTimeout(() => resultado.classList.remove('highlight'), 2000);
+}
+
+// Función para mostrar objetos
+function mostrarObjetos() {
+    const resultado = document.getElementById('resultado-objetos');
+    
+    // Objeto literal
+    const libro = {
+        titulo: "1984",
+        autor: "George Orwell",
+        anio: 1949,
+        disponible: true,
+        
+        // Método
+        detalles: function() {
+            return ${this.titulo} de ${this.autor} (${this.anio});
+        },
+        
+        // Método con parámetros
+        prestar: function(usuario) {
+            this.disponible = false;
+            return Libro prestado a ${usuario};
+        }
+    };
+    
+    // Acceso a propiedades
+    const titulo = libro.titulo;
+    const autor = libro["autor"];
+    
+    // Llamada a métodos
+    const detalles = libro.detalles();
+    const prestamo = libro.prestar("Ana");
+    
+    // Modificación de propiedades
+    libro.comentarios = "Excelente libro";
+    
+    resultado.innerHTML = 
+        --- Objeto Literal ---\n\n +
+        Título: ${titulo}\n +
+        Autor: ${autor}\n +
+        Año: ${libro.anio}\n +
+        Disponible: ${libro.disponible}\n\n +
+        --- Métodos ---\n\n +
+        Detalles: ${detalles}\n +
+        ${prestamo}\n\n +
+        Disponible después de préstamo: ${libro.disponible}\n\n +
+        --- Nueva propiedad ---\n\n +
+        Comentarios: ${libro.comentarios};
+    
+    resultado.classList.add('highlight');
+    setTimeout(() => resultado.classList.remove('highlight'), 2000);
+}
+
+// Función para mostrar arrays
+function mostrarArrays() {
+    const resultado = document.getElementById('resultado-arrays');
+    
+    // Creación de arrays
+    const frutas = ["manzana", "banana", "naranja"];
+    const numeros = [1, 2, 3, 4, 5];
+    
+    // Métodos para agregar/eliminar elementos
+    frutas.push("uva"); // Agrega al final
+    frutas.unshift("mango"); // Agrega al inicio
+    const eliminado = frutas.pop(); // Elimina del final
+    const eliminadoInicio = frutas.shift(); // Elimina del inicio
+    
+    // Métodos de transformación
+    const dobles = numeros.map(n => n * 2);
+    const pares = numeros.filter(n => n % 2 === 0);
+    const suma = numeros.reduce((acc, n) => acc + n, 0);
+    
+    // Otros métodos útiles
+    const encontrado = numeros.find(n => n > 3);
+    const indice = frutas.indexOf("banana");
+    const tiene = frutas.includes("naranja");
+    
+    resultado.innerHTML = 
+        --- Arrays en JavaScript ---\n\n +
+        Array original: [${frutas.join(", ")}]\n\n +
+        --- Métodos de Modificación ---\n\n +
+        push("uva"): Agrega al final\n +
+        unshift("mango"): Agrega al inicio\n +
+        pop(): Elimina "${eliminado}" del final\n +
+        shift(): Elimina "${eliminadoInicio}" del inicio\n\n +
+        Array resultante: [${frutas.join(", ")}]\n\n +
+        --- Métodos de Transformación ---\n\n +
+        Dobles: [${dobles.join(", ")}]\n +
+        Pares: [${pares.join(", ")}]\n +
+        Suma: ${suma}\n\n +
+        --- Otros Métodos Útiles ---\n\n +
+        find(n > 3): ${encontrado}\n +
+        indexOf("banana"): ${indice}\n +
+        includes("naranja"): ${tiene};
+    
+    resultado.classList.add('highlight');
+    setTimeout(() => resultado.classList.remove('highlight'), 2000);
+}
+
+// Función para mostrar métodos comunes
+function mostrarMetodos() {
+    const resultado = document.getElementById('resultado-metodos');
+    
+    // Métodos de strings
+    let texto = "  JavaScript es genial  ";
+    let mayusculas = texto.toUpperCase();
+    let minusculas = texto.toLowerCase();
+    let sinEspacios = texto.trim();
+    let subcadena = texto.substring(2, 12);
+    let arrayPalabras = texto.split(" ");
+    let remplazado = texto.replace("JavaScript", "JS");
+    
+    // Métodos de arrays
+    const numeros = [1, 2, 3, 4, 5];
+    const pares = numeros.filter(n => n % 2 === 0);
+    const suma = numeros.reduce((acc, n) => acc + n, 0);
+    let acumulado = "";
+    numeros.forEach(n => acumulado += n + ", ");
+    
+    // Otros métodos
+    const encontrado = numeros.find(n => n > 3);
+    const indices = numeros.map((n, i) => i);
+    
+    resultado.innerHTML = 
+        --- Métodos de Strings ---\n\n +
+        Texto original: "${texto}"\n +
+        Mayúsculas: "${mayusculas}"\n +
+        Minúsculas: "${minusculas}"\n +
+        Sin espacios: "${sinEspacios}"\n +
+        Subcadena (2-12): "${subcadena}"\n +
+        Array de palabras: [${arrayPalabras.join(", ")}]\n +
+        Reemplazado: "${remplazado}"\n\n +
+        --- Métodos de Arrays ---\n\n +
+        Números: [${numeros.join(", ")}]\n +
+        Pares: [${pares.join(", ")}]\n +
+        Suma total: ${suma}\n +
+        Encontr
